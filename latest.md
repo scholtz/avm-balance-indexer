@@ -4,45 +4,45 @@ PostgreSQL against Cassandra on the newest MainNet and Voi rounds. Updated every
 
 ## algorand-mainnet
 
-Measured on 2026-12-04 at commit `ee61ce36`: the 10,000 newest rounds of algorand-mainnet (chain rounds 67,546,492 to 67,556,491) were indexed from an empty database by the production indexer. Both databases indexed exactly this range, each running alone next to the API on Ubuntu 26.04.1 LTS, 4 cores, 16 GiB.
+Measured on 2026-12-05 at commit `ee61ce36`: the 10,000 newest rounds of algorand-mainnet (chain rounds 67,586,527 to 67,596,526) were indexed from an empty database by the production indexer. Both databases indexed exactly this range, each running alone next to the API on Ubuntu 26.04.1 LTS, 4 cores, 16 GiB.
 
 #### Indexing and storage
 
 | | Cassandra 5.0.9 | PostgreSQL 17.12 |
 |---|---:|---:|
-| Indexing speed | 172 rounds/s | 230 rounds/s |
-| Effects written | 844,556 (14,561/s) | 844,556 (19,407/s) |
-| Time for the range | 58.0 s | 43.5 s |
-| Stored size | 134.1 MiB | 552.2 MiB |
-| Per round | 13.74 KiB | 56.54 KiB |
-| Per effect | 165 bytes | 679 bytes |
-| If all 66 M MainNet rounds were like these | 0.8 TiB | 3.5 TiB |
+| Indexing speed | 74 rounds/s | 172 rounds/s |
+| Effects written | 1,032,834 (7,630/s) | 1,032,834 (17,748/s) |
+| Time for the range | 135.4 s | 58.2 s |
+| Stored size | 174.9 MiB | 691.3 MiB |
+| Per round | 17.91 KiB | 70.79 KiB |
+| Per effect | 174 bytes | 688 bytes |
+| If all 66 M MainNet rounds were like these | 1.1 TiB | 4.4 TiB |
 
-Block download is the same for both and not part of the table: 286 rounds/s from the public archival nodes (201,322 transactions).
+Block download is the same for both and not part of the table: 287 rounds/s from the public archival nodes (254,233 transactions).
 
 #### Largest tables
 
-- Cassandra 5.0.9: effects_by_account_token_bucket 72.7 MiB, effects_by_token_bucket 52.8 MiB, effect_buckets_by_account_token 3.4 MiB, holdings_by_token 1.7 MiB, holdings_by_account 1.7 MiB
-- PostgreSQL 17.12: effects_by_account_token 304.4 MiB, effects_by_token_bucket 226.0 MiB, holdings_by_token 7.2 MiB, accounts_touched_by_token 7.1 MiB, holdings_by_account 6.4 MiB
+- Cassandra 5.0.9: effects_by_account_token_bucket 90.9 MiB, effects_by_token_bucket 68.4 MiB, effect_buckets_by_account_token 5.8 MiB, holdings_by_token 2.9 MiB, accounts_touched_by_token 2.9 MiB
+- PostgreSQL 17.12: effects_by_account_token 371.6 MiB, effects_by_token_bucket 278.3 MiB, holdings_by_token 12.7 MiB, accounts_touched_by_token 12.7 MiB, holdings_by_account 11.5 MiB
 
 #### What the range contains
 
-Tokens with at least one effect in the range: 1 native, 8 ARC-200 tokens, 2,286 ASAs. 567 of those ASAs were created inside the range, 1 of them ARC-20 Smart ASAs.
+Tokens with at least one effect in the range: 1 native, 9,971 ASAs. 5,650 of those ASAs were created inside the range, 0 of them ARC-20 Smart ASAs.
 
 Holders are counted among the accounts that had an effect in the range (plus the starting balances the replay needed); a token with a long history has more holders on the real chain than shown here. Names exist only for tokens created inside the range.
 
 | Token | Name | Effects | Holders (non-zero) | Opted in (incl. zero) |
 |---|---|---:|---:|---:|
-| algo:0 | ALGO | 537,364 | 4,034 | 8,790 |
-| asa:31566704 |  | 103,262 | 569 | 3,157 |
-| asa:3145862805 |  | 41,435 | 6,794 | 6,795 |
-| asa:386192725 |  | 10,321 | 88 | 137 |
-| asa:2317534335 |  | 9,846 | 263 | 267 |
-| asa:971384592 |  | 7,028 | 37 | 55 |
-| asa:971381860 |  | 5,721 | 35 | 50 |
-| asa:127746157 |  | 5,497 | 0 | 1 |
-| asa:3178895177 |  | 5,074 | 118 | 254 |
-| asa:3737581431 |  | 4,800 | 23 | 24 |
+| algo:0 | ALGO | 658,102 | 6,647 | 18,792 |
+| asa:31566704 |  | 96,852 | 531 | 6,036 |
+| asa:849191641 |  | 62,866 | 3,760 | 10,566 |
+| asa:127746157 |  | 25,727 | 0 | 1 |
+| asa:3145862805 |  | 20,220 | 2,659 | 2,660 |
+| asa:127745593 |  | 14,744 | 0 | 1 |
+| asa:127746786 |  | 9,193 | 0 | 1 |
+| asa:971384592 |  | 7,487 | 35 | 49 |
+| asa:3203964481 |  | 6,556 | 26 | 80 |
+| asa:386192725 |  | 6,067 | 49 | 120 |
 
 #### API latency
 
@@ -50,58 +50,57 @@ One request at a time (p50 / p95 / p99), then 16 requests at a time (throughput 
 
 | Request | cassandra | postgres |
 |---|---:|---:|
-| status | 0.8 / 1.5 / 2.7 ms; 5,390 req/s, p95 7 ms | 0.6 / 0.8 / 0.9 ms; 4,109 req/s, p95 7 ms |
-| account holdings | 1.3 / 2.8 / 4.4 ms; 2,154 req/s, p95 14 ms | 1.4 / 1.7 / 1.8 ms; 2,203 req/s, p95 12 ms |
-| balance, latest | 2.0 / 3.3 / 4.5 ms; 1,968 req/s, p95 13 ms | 2.2 / 2.8 / 3.2 ms; 1,450 req/s, p95 16 ms |
-| balance, past round | 1.8 / 2.2 / 2.7 ms; 2,345 req/s, p95 10 ms | 1.8 / 2.8 / 3.4 ms; 1,612 req/s, p95 15 ms |
-| history, busiest account | 4.5 / 6.9 / 8.5 ms; 1,010 req/s, p95 29 ms | 4.7 / 7.1 / 8.5 ms; 486 req/s, p95 55 ms |
-| history, typical account | 1.3 / 1.5 / 2.0 ms; 4,070 req/s, p95 8 ms | 1.5 / 1.9 / 2.3 ms; 2,085 req/s, p95 12 ms |
-| holders, native, latest | 4.8 / 6.6 / 8.1 ms; 644 req/s, p95 37 ms | 2.1 / 2.8 / 3.2 ms; 1,169 req/s, p95 21 ms |
-| holders, native, past round | 15.5 / 19.1 / 24.1 ms; 141 req/s, p95 139 ms | 7.5 / 8.3 / 9.4 ms; 306 req/s, p95 79 ms |
-| holders, busiest ASA, latest | 11.1 / 12.6 / 14.6 ms; 374 req/s, p95 55 ms | 2.0 / 2.5 / 3.1 ms; 1,145 req/s, p95 21 ms |
-| holders, busiest ARC-200, latest | 1.2 / 2.2 / 2.9 ms; 2,981 req/s, p95 10 ms | 1.2 / 1.4 / 1.7 ms; 2,788 req/s, p95 8 ms |
-| token info | 0.5 / 0.7 / 0.9 ms; 8,179 req/s, p95 4 ms | 0.5 / 0.5 / 0.5 ms; 6,182 req/s, p95 4 ms |
+| status | 1.3 / 3.7 / 5.6 ms; 2,856 req/s, p95 10 ms | 0.8 / 0.9 / 1.4 ms; 3,240 req/s, p95 9 ms |
+| account holdings | 2.0 / 3.6 / 7.3 ms; 1,753 req/s, p95 15 ms | 1.9 / 2.4 / 3.0 ms; 1,477 req/s, p95 17 ms |
+| balance, latest | 3.2 / 5.4 / 6.4 ms; 1,383 req/s, p95 18 ms | 3.0 / 3.8 / 4.3 ms; 967 req/s, p95 25 ms |
+| balance, past round | 2.8 / 3.2 / 4.0 ms; 1,262 req/s, p95 19 ms | 2.4 / 3.2 / 4.0 ms; 1,102 req/s, p95 22 ms |
+| history, busiest account | 8.0 / 12.7 / 18.5 ms; 606 req/s, p95 55 ms | 4.4 / 6.8 / 9.1 ms; 651 req/s, p95 38 ms |
+| history, typical account | 1.7 / 2.0 / 2.5 ms; 2,503 req/s, p95 11 ms | 1.9 / 2.5 / 3.1 ms; 1,384 req/s, p95 18 ms |
+| holders, native, latest | 10.5 / 13.6 / 15.9 ms; 328 req/s, p95 68 ms | 2.9 / 3.8 / 4.8 ms; 894 req/s, p95 27 ms |
+| holders, native, past round | 37.1 / 46.9 / 54.2 ms; 61 req/s, p95 313 ms | 9.2 / 10.4 / 13.5 ms; 243 req/s, p95 99 ms |
+| holders, busiest ASA, latest | 58.8 / 63.4 / 69.9 ms; 85 req/s, p95 230 ms | 3.1 / 3.8 / 5.9 ms; 673 req/s, p95 38 ms |
+| token info | 0.7 / 0.9 / 0.9 ms; 6,066 req/s, p95 4 ms | 0.6 / 0.8 / 1.2 ms; 4,397 req/s, p95 6 ms |
 
 ## voi
 
-Measured on 2026-12-04 at commit `ee61ce36`: the 100,000 newest rounds of voi (chain rounds 25,041,619 to 25,141,618) were indexed from an empty database by the production indexer. Both databases indexed exactly this range, each running alone next to the API on Ubuntu 26.04.1 LTS, 4 cores, 16 GiB.
+Measured on 2026-12-05 at commit `ee61ce36`: the 100,000 newest rounds of voi (chain rounds 25,084,535 to 25,184,534) were indexed from an empty database by the production indexer. Both databases indexed exactly this range, each running alone next to the API on Ubuntu 26.04.1 LTS, 4 cores, 16 GiB.
 
 #### Indexing and storage
 
 | | Cassandra 5.0.9 | PostgreSQL 17.12 |
 |---|---:|---:|
-| Indexing speed | 2,490 rounds/s | 5,902 rounds/s |
-| Effects written | 85,597 (2,131/s) | 85,597 (5,052/s) |
-| Time for the range | 40.2 s | 16.9 s |
-| Stored size | 5.0 MiB | 48.1 MiB |
-| Per round | 0.05 KiB | 0.49 KiB |
-| Per effect | 61 bytes | 588 bytes |
+| Indexing speed | 1,356 rounds/s | 5,107 rounds/s |
+| Effects written | 79,903 (1,083/s) | 79,903 (4,081/s) |
+| Time for the range | 73.8 s | 19.6 s |
+| Stored size | 4.2 MiB | 44.3 MiB |
+| Per round | 0.04 KiB | 0.45 KiB |
+| Per effect | 54 bytes | 581 bytes |
 
-Block download is the same for both and not part of the table: 12 rounds/s from the public archival nodes (6,292 transactions).
+Block download is the same for both and not part of the table: 25 rounds/s from the public archival nodes (3,975 transactions).
 
 #### Largest tables
 
-- Cassandra 5.0.9: effects_by_account_token_bucket 3.0 MiB, effects_by_token_bucket 1.8 MiB, effect_buckets_by_account_token 0.1 MiB, holdings_by_token 0.0 MiB, holdings_by_account 0.0 MiB
-- PostgreSQL 17.12: effects_by_account_token 27.6 MiB, effects_by_token_bucket 19.6 MiB, holdings_by_token 0.2 MiB, accounts_touched_by_token 0.2 MiB, holdings_by_account 0.2 MiB
+- Cassandra 5.0.9: effects_by_account_token_bucket 2.5 MiB, effects_by_token_bucket 1.5 MiB, effect_buckets_by_account_token 0.1 MiB, holdings_by_account 0.0 MiB, holdings_by_token 0.0 MiB
+- PostgreSQL 17.12: effects_by_account_token 25.5 MiB, effects_by_token_bucket 18.1 MiB, holdings_by_token 0.2 MiB, accounts_touched_by_token 0.2 MiB, holdings_by_account 0.2 MiB
 
 #### What the range contains
 
-Tokens with at least one effect in the range: 1 native, 32 ARC-200 tokens, 7 ASAs. 0 of those ASAs were created inside the range, 0 of them ARC-20 Smart ASAs.
+Tokens with at least one effect in the range: 1 native, 22 ARC-200 tokens, 6 ASAs. 0 of those ASAs were created inside the range, 0 of them ARC-20 Smart ASAs.
 
 Holders are counted among the accounts that had an effect in the range (plus the starting balances the replay needed); a token with a long history has more holders on the real chain than shown here. Names exist only for tokens created inside the range.
 
 | Token | Name | Effects | Holders (non-zero) | Opted in (incl. zero) |
 |---|---|---:|---:|---:|
-| algo:0 | VOI | 81,531 | 287 | 318 |
-| arc200:390001 |  | 1,072 | 25 | 32 |
-| arc200:47138068 |  | 616 | 11 | 23 |
-| arc200:395614 |  | 334 | 6 | 14 |
-| arc200:300279 |  | 318 | 20 | 32 |
-| asa:586896 |  | 246 | 1 | 2 |
-| arc200:412682 |  | 220 | 5 | 14 |
-| arc200:420069 |  | 176 | 11 | 19 |
-| arc200:40153155 |  | 120 | 13 | 16 |
-| arc200:410111 |  | 102 | 9 | 11 |
+| algo:0 | VOI | 78,391 | 271 | 303 |
+| asa:586896 |  | 412 | 1 | 2 |
+| arc200:390001 |  | 240 | 11 | 16 |
+| arc200:47138068 |  | 132 | 5 | 11 |
+| arc200:300279 |  | 108 | 16 | 23 |
+| arc200:395614 |  | 102 | 5 | 13 |
+| arc200:420069 |  | 68 | 6 | 10 |
+| arc200:404004 |  | 62 | 12 | 13 |
+| arc200:411311 |  | 62 | 12 | 13 |
+| arc200:416000 |  | 62 | 12 | 13 |
 
 #### API latency
 
@@ -109,15 +108,15 @@ One request at a time (p50 / p95 / p99), then 16 requests at a time (throughput 
 
 | Request | cassandra | postgres |
 |---|---:|---:|
-| status | 0.8 / 1.0 / 1.5 ms; 6,373 req/s, p95 5 ms | 0.6 / 0.8 / 1.0 ms; 4,416 req/s, p95 6 ms |
-| account holdings | 1.1 / 1.5 / 2.0 ms; 3,185 req/s, p95 9 ms | 1.4 / 1.7 / 2.2 ms; 2,084 req/s, p95 12 ms |
-| balance, latest | 1.9 / 2.4 / 3.4 ms; 2,501 req/s, p95 11 ms | 2.1 / 2.7 / 3.1 ms; 1,506 req/s, p95 16 ms |
-| balance, past round | 1.8 / 2.2 / 2.5 ms; 2,436 req/s, p95 11 ms | 1.7 / 2.2 / 2.9 ms; 1,669 req/s, p95 14 ms |
-| history, busiest account | 5.5 / 7.0 / 7.6 ms; 637 req/s, p95 59 ms | 4.8 / 7.7 / 9.0 ms; 475 req/s, p95 53 ms |
-| history, typical account | 1.3 / 2.0 / 2.9 ms; 3,151 req/s, p95 10 ms | 1.6 / 3.4 / 5.0 ms; 1,913 req/s, p95 13 ms |
-| holders, native, latest | 3.2 / 4.8 / 6.6 ms; 804 req/s, p95 34 ms | 2.1 / 2.9 / 3.5 ms; 1,202 req/s, p95 20 ms |
-| holders, native, past round | 18.6 / 22.3 / 27.2 ms; 161 req/s, p95 125 ms | 7.4 / 8.0 / 8.6 ms; 316 req/s, p95 78 ms |
-| holders, busiest ASA, latest | 1.1 / 1.4 / 3.0 ms; 3,724 req/s, p95 7 ms | 1.1 / 1.2 / 1.2 ms; 3,035 req/s, p95 7 ms |
-| holders, busiest ARC-200, latest | 1.3 / 1.9 / 2.5 ms; 2,213 req/s, p95 12 ms | 1.4 / 1.8 / 2.5 ms; 2,142 req/s, p95 10 ms |
-| token info | 0.4 / 0.5 / 0.6 ms; 10,639 req/s, p95 3 ms | 0.4 / 0.5 / 0.5 ms; 6,480 req/s, p95 4 ms |
+| status | 1.1 / 1.6 / 2.4 ms; 2,977 req/s, p95 10 ms | 0.8 / 0.9 / 1.1 ms; 3,140 req/s, p95 9 ms |
+| account holdings | 1.7 / 2.0 / 2.8 ms; 1,774 req/s, p95 17 ms | 1.8 / 2.2 / 2.9 ms; 1,588 req/s, p95 15 ms |
+| balance, latest | 2.9 / 3.3 / 4.5 ms; 1,452 req/s, p95 17 ms | 2.7 / 3.4 / 3.8 ms; 1,138 req/s, p95 21 ms |
+| balance, past round | 2.7 / 3.2 / 3.6 ms; 1,163 req/s, p95 23 ms | 2.3 / 3.0 / 3.5 ms; 1,227 req/s, p95 19 ms |
+| history, busiest account | 8.2 / 10.6 / 12.5 ms; 522 req/s, p95 64 ms | 7.2 / 10.6 / 12.2 ms; 509 req/s, p95 63 ms |
+| history, typical account | 1.7 / 2.6 / 3.5 ms; 2,336 req/s, p95 11 ms | 1.7 / 3.0 / 4.0 ms; 1,683 req/s, p95 14 ms |
+| holders, native, latest | 4.8 / 6.3 / 8.6 ms; 548 req/s, p95 43 ms | 2.8 / 3.6 / 4.3 ms; 959 req/s, p95 23 ms |
+| holders, native, past round | 21.2 / 26.8 / 29.1 ms; 75 req/s, p95 256 ms | 9.4 / 10.1 / 12.4 ms; 223 req/s, p95 107 ms |
+| holders, busiest ASA, latest | 2.0 / 2.3 / 2.7 ms; 1,890 req/s, p95 13 ms | 1.6 / 1.7 / 1.8 ms; 2,148 req/s, p95 10 ms |
+| holders, busiest ARC-200, latest | 2.2 / 2.9 / 3.8 ms; 1,470 req/s, p95 17 ms | 1.8 / 2.1 / 2.5 ms; 1,826 req/s, p95 12 ms |
+| token info | 0.7 / 0.9 / 1.0 ms; 5,711 req/s, p95 5 ms | 0.6 / 0.7 / 0.8 ms; 4,615 req/s, p95 6 ms |
 
