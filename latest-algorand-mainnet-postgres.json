@@ -2,50 +2,50 @@
   "provider": "postgres",
   "providerVersion": "PostgreSQL 17.12",
   "chain": "algorand-mainnet",
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "commit": "ee61ce3684bbce62a7b6178a35678cedb1d96630",
   "machine": "Ubuntu 26.04.1 LTS, 4 cores, 16 GiB",
   "rounds": 10000,
-  "firstChainRound": 67586527,
-  "lastChainRound": 67596526,
+  "firstChainRound": 67616846,
+  "lastChainRound": 67626845,
   "download": {
-    "seconds": 38.0430026,
-    "roundsPerSecond": 262.8604294236228,
-    "transactions": 254233
+    "seconds": 33.4896206,
+    "roundsPerSecond": 298.5999787647639,
+    "transactions": 257109
   },
   "indexing": {
-    "seconds": 58.1953406,
-    "roundsPerSecond": 171.83506268541367,
-    "effects": 1032834,
-    "effectsPerSecond": 17747.709513362654,
-    "seededAccounts": 21132
+    "seconds": 53.2017932,
+    "roundsPerSecond": 187.9635891671411,
+    "effects": 1006206,
+    "effectsPerSecond": 18913.009120151237,
+    "seededAccounts": 22841
   },
   "storage": {
-    "totalBytes": 724852736,
-    "effects": 1053966,
-    "bytesPerEffect": 687.7382534161444,
-    "kilobytesPerRound": 70.7864,
+    "totalBytes": 709951488,
+    "effects": 1029047,
+    "bytesPerEffect": 689.911625027817,
+    "kilobytesPerRound": 69.3312,
     "includesUnflushedData": false,
     "tables": [
       {
         "name": "effects_by_account_token",
-        "bytes": 389644288
+        "bytes": 378281984
       },
       {
         "name": "effects_by_token_bucket",
-        "bytes": 291840000
+        "bytes": 283828224
       },
       {
         "name": "holdings_by_token",
-        "bytes": 13361152
+        "bytes": 14974976
       },
       {
         "name": "accounts_touched_by_token",
-        "bytes": 13328384
+        "bytes": 14852096
       },
       {
         "name": "holdings_by_account",
-        "bytes": 12099584
+        "bytes": 13434880
       },
       {
         "name": "token",
@@ -81,120 +81,120 @@
     {
       "name": "status",
       "path": "/v1/algorand-mainnet/status",
-      "p50Ms": 0.7869,
-      "p95Ms": 0.9312,
-      "p99Ms": 1.3744,
+      "p50Ms": 0.604,
+      "p95Ms": 0.7534,
+      "p99Ms": 1.0388,
       "concurrency": 16,
-      "requestsPerSecond": 3239.7341733316102,
-      "concurrentP95Ms": 9.0032,
+      "requestsPerSecond": 4210.314470492958,
+      "concurrentP95Ms": 6.7867,
       "requests": 2300,
       "errors": 0
     },
     {
       "name": "account holdings",
       "path": "/accounts/{a}/tokens",
-      "p50Ms": 1.8861,
-      "p95Ms": 2.3607,
-      "p99Ms": 3.0261,
+      "p50Ms": 1.4381,
+      "p95Ms": 1.9505,
+      "p99Ms": 2.6663,
       "concurrency": 16,
-      "requestsPerSecond": 1476.9846649113197,
-      "concurrentP95Ms": 17.2734,
+      "requestsPerSecond": 2074.6098151657507,
+      "concurrentP95Ms": 12.343,
       "requests": 2300,
       "errors": 0
     },
     {
       "name": "balance, latest",
       "path": "/accounts/{a}/tokens/algo/0/balance",
-      "p50Ms": 2.9895,
-      "p95Ms": 3.8088,
-      "p99Ms": 4.2859,
+      "p50Ms": 2.2526,
+      "p95Ms": 2.8056,
+      "p99Ms": 3.2137,
       "concurrency": 16,
-      "requestsPerSecond": 966.7868592203164,
-      "concurrentP95Ms": 24.9271,
+      "requestsPerSecond": 1406.151053105193,
+      "concurrentP95Ms": 17.4546,
       "requests": 2300,
       "errors": 0
     },
     {
       "name": "balance, past round",
       "path": "/accounts/{a}/tokens/algo/0/balance?round=N",
-      "p50Ms": 2.4234,
-      "p95Ms": 3.1966,
-      "p99Ms": 3.9974,
+      "p50Ms": 1.7046,
+      "p95Ms": 2.4585,
+      "p99Ms": 2.8235,
       "concurrency": 16,
-      "requestsPerSecond": 1102.0625651938888,
-      "concurrentP95Ms": 21.7862,
+      "requestsPerSecond": 1665.7854661550707,
+      "concurrentP95Ms": 14.1405,
       "requests": 2300,
       "errors": 0
     },
     {
       "name": "history, busiest account",
       "path": "/accounts/{a}/tokens/algo/0/transactions?limit=100",
-      "p50Ms": 4.4109,
-      "p95Ms": 6.7631,
-      "p99Ms": 9.1212,
+      "p50Ms": 4.2829,
+      "p95Ms": 6.3965,
+      "p99Ms": 8.9004,
       "concurrency": 16,
-      "requestsPerSecond": 651.3192406086605,
-      "concurrentP95Ms": 37.8208,
+      "requestsPerSecond": 805.614391141013,
+      "concurrentP95Ms": 31.2017,
       "requests": 2300,
       "errors": 0
     },
     {
       "name": "history, typical account",
       "path": "/accounts/{a}/tokens/algo/0/transactions?limit=100",
-      "p50Ms": 1.9301,
-      "p95Ms": 2.5332,
-      "p99Ms": 3.1452,
+      "p50Ms": 1.7563,
+      "p95Ms": 2.344,
+      "p99Ms": 3.0381,
       "concurrency": 16,
-      "requestsPerSecond": 1384.3027132263962,
-      "concurrentP95Ms": 17.9319,
+      "requestsPerSecond": 2026.0663567122817,
+      "concurrentP95Ms": 12.3603,
       "requests": 2300,
       "errors": 0
     },
     {
       "name": "holders, native, latest",
       "path": "/tokens/algo/0/holders?limit=100",
-      "p50Ms": 2.878,
-      "p95Ms": 3.7921,
-      "p99Ms": 4.7525,
+      "p50Ms": 2.7527,
+      "p95Ms": 3.9031,
+      "p99Ms": 4.776,
       "concurrency": 16,
-      "requestsPerSecond": 894.4511826433537,
-      "concurrentP95Ms": 27.1777,
+      "requestsPerSecond": 1130.8633995042974,
+      "concurrentP95Ms": 20.8427,
       "requests": 2300,
       "errors": 0
     },
     {
       "name": "holders, native, past round",
       "path": "/tokens/algo/0/holders?round=N\u0026limit=100",
-      "p50Ms": 9.2072,
-      "p95Ms": 10.3805,
-      "p99Ms": 13.5267,
+      "p50Ms": 8.0154,
+      "p95Ms": 9.0667,
+      "p99Ms": 10.6788,
       "concurrency": 16,
-      "requestsPerSecond": 243.41228978914654,
-      "concurrentP95Ms": 98.7691,
+      "requestsPerSecond": 298.48086670486225,
+      "concurrentP95Ms": 78.4913,
       "requests": 2300,
       "errors": 0
     },
     {
       "name": "holders, busiest ASA, latest",
       "path": "/tokens/asa/{id}/holders?limit=100",
-      "p50Ms": 3.071,
-      "p95Ms": 3.8439,
-      "p99Ms": 5.9444,
+      "p50Ms": 2.9239,
+      "p95Ms": 3.532,
+      "p99Ms": 3.87,
       "concurrency": 16,
-      "requestsPerSecond": 672.5756698912522,
-      "concurrentP95Ms": 37.6004,
+      "requestsPerSecond": 951.0913178440186,
+      "concurrentP95Ms": 24.1837,
       "requests": 2300,
       "errors": 0
     },
     {
       "name": "token info",
       "path": "/tokens/algo/0",
-      "p50Ms": 0.6308,
-      "p95Ms": 0.8343,
-      "p99Ms": 1.2336,
+      "p50Ms": 0.5076,
+      "p95Ms": 0.7094,
+      "p99Ms": 0.809,
       "concurrency": 16,
-      "requestsPerSecond": 4397.181582492885,
-      "concurrentP95Ms": 6.0941,
+      "requestsPerSecond": 5450.1526315244455,
+      "concurrentP95Ms": 5.1048,
       "requests": 2300,
       "errors": 0
     }
@@ -202,71 +202,71 @@
   "assets": {
     "tokensByKind": {
       "algo": 1,
-      "asa": 9971
+      "asa": 11528
     },
-    "assetsCreated": 5650,
-    "arc20Assets": 0,
+    "assetsCreated": 5043,
+    "arc20Assets": 4,
     "top": [
       {
         "token": "algo:0",
         "name": "ALGO",
-        "effects": 658102,
-        "holders": 6647,
-        "optedIn": 18792
+        "effects": 654422,
+        "holders": 6950,
+        "optedIn": 20839
       },
       {
         "token": "asa:31566704",
-        "effects": 96852,
-        "holders": 531,
-        "optedIn": 6036
+        "effects": 82097,
+        "holders": 483,
+        "optedIn": 7535
       },
       {
         "token": "asa:849191641",
-        "effects": 62866,
-        "holders": 3760,
-        "optedIn": 10566
+        "effects": 67083,
+        "holders": 5390,
+        "optedIn": 12426
       },
       {
         "token": "asa:127746157",
-        "effects": 25727,
+        "effects": 33905,
+        "holders": 0,
+        "optedIn": 1
+      },
+      {
+        "token": "asa:127745593",
+        "effects": 19543,
         "holders": 0,
         "optedIn": 1
       },
       {
         "token": "asa:3145862805",
-        "effects": 20220,
-        "holders": 2659,
-        "optedIn": 2660
-      },
-      {
-        "token": "asa:127745593",
-        "effects": 14744,
-        "holders": 0,
-        "optedIn": 1
+        "effects": 19268,
+        "holders": 2537,
+        "optedIn": 2538
       },
       {
         "token": "asa:127746786",
-        "effects": 9193,
+        "effects": 12114,
         "holders": 0,
         "optedIn": 1
       },
       {
         "token": "asa:971384592",
-        "effects": 7487,
-        "holders": 35,
-        "optedIn": 49
-      },
-      {
-        "token": "asa:3203964481",
-        "effects": 6556,
-        "holders": 26,
-        "optedIn": 80
+        "effects": 5800,
+        "holders": 42,
+        "optedIn": 60
       },
       {
         "token": "asa:386192725",
-        "effects": 6067,
-        "holders": 49,
-        "optedIn": 120
+        "effects": 5303,
+        "holders": 70,
+        "optedIn": 121
+      },
+      {
+        "token": "asa:971381860",
+        "effects": 5029,
+        "holders": 45,
+        "optedIn": 67
       }
     ]
   }
