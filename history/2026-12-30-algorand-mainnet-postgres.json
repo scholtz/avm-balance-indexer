@@ -1,0 +1,273 @@
+{
+  "provider": "postgres",
+  "providerVersion": "PostgreSQL 17.12",
+  "chain": "algorand-mainnet",
+  "date": "2026-12-30",
+  "commit": "ee61ce3684bbce62a7b6178a35678cedb1d96630",
+  "machine": "Ubuntu 26.04.1 LTS, 4 cores, 15 GiB",
+  "rounds": 10000,
+  "firstChainRound": 68352146,
+  "lastChainRound": 68362145,
+  "download": {
+    "seconds": 40.5203354,
+    "roundsPerSecond": 246.78966502335516,
+    "transactions": 225700
+  },
+  "indexing": {
+    "seconds": 27.2084314,
+    "roundsPerSecond": 367.5331316600633,
+    "effects": 863457,
+    "effectsPerSecond": 31734.905526380328,
+    "seededAccounts": 20496
+  },
+  "storage": {
+    "totalBytes": 613982208,
+    "effects": 883953,
+    "bytesPerEffect": 694.5869384458224,
+    "kilobytesPerRound": 59.9592,
+    "includesUnflushedData": false,
+    "tables": [
+      {
+        "name": "effects_by_account_token",
+        "bytes": 324902912
+      },
+      {
+        "name": "effects_by_token_bucket",
+        "bytes": 243417088
+      },
+      {
+        "name": "holdings_by_token",
+        "bytes": 14139392
+      },
+      {
+        "name": "accounts_touched_by_token",
+        "bytes": 14049280
+      },
+      {
+        "name": "holdings_by_account",
+        "bytes": 12967936
+      },
+      {
+        "name": "token",
+        "bytes": 4349952
+      },
+      {
+        "name": "chain_status",
+        "bytes": 65536
+      },
+      {
+        "name": "scan_job",
+        "bytes": 24576
+      },
+      {
+        "name": "scan_result",
+        "bytes": 16384
+      },
+      {
+        "name": "indexing_term",
+        "bytes": 16384
+      },
+      {
+        "name": "audit_stop",
+        "bytes": 16384
+      },
+      {
+        "name": "maintenance_request",
+        "bytes": 16384
+      }
+    ]
+  },
+  "api": [
+    {
+      "name": "status",
+      "path": "/v1/algorand-mainnet/status",
+      "p50Ms": 0.6106,
+      "p95Ms": 0.8251,
+      "p99Ms": 1.2077,
+      "concurrency": 16,
+      "requestsPerSecond": 4670.380864889151,
+      "concurrentP95Ms": 6.6285,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "account holdings",
+      "path": "/accounts/{a}/tokens",
+      "p50Ms": 1.2718,
+      "p95Ms": 1.5086,
+      "p99Ms": 2.2955,
+      "concurrency": 16,
+      "requestsPerSecond": 2451.8601772792986,
+      "concurrentP95Ms": 10.1755,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "balance, latest",
+      "path": "/accounts/{a}/tokens/algo/0/balance",
+      "p50Ms": 1.8442,
+      "p95Ms": 2.799,
+      "p99Ms": 4.168,
+      "concurrency": 16,
+      "requestsPerSecond": 1813.1480247701406,
+      "concurrentP95Ms": 13.5418,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "balance, past round",
+      "path": "/accounts/{a}/tokens/algo/0/balance?round=N",
+      "p50Ms": 1.5638,
+      "p95Ms": 1.8772,
+      "p99Ms": 2.0754,
+      "concurrency": 16,
+      "requestsPerSecond": 1843.830336263948,
+      "concurrentP95Ms": 13.3037,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "history, busiest account",
+      "path": "/accounts/{a}/tokens/algo/0/transactions?limit=100",
+      "p50Ms": 3.8244,
+      "p95Ms": 4.7666,
+      "p99Ms": 5.2464,
+      "concurrency": 16,
+      "requestsPerSecond": 489.4784885707018,
+      "concurrentP95Ms": 52.6088,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "history, typical account",
+      "path": "/accounts/{a}/tokens/algo/0/transactions?limit=100",
+      "p50Ms": 1.4486,
+      "p95Ms": 1.7947,
+      "p99Ms": 1.998,
+      "concurrency": 16,
+      "requestsPerSecond": 2463.009294904477,
+      "concurrentP95Ms": 10.4216,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "holders, native, latest",
+      "path": "/tokens/algo/0/holders?limit=100",
+      "p50Ms": 2.0743,
+      "p95Ms": 3.1221,
+      "p99Ms": 4.4956,
+      "concurrency": 16,
+      "requestsPerSecond": 1400.6762605053348,
+      "concurrentP95Ms": 16.8723,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "holders, native, past round",
+      "path": "/tokens/algo/0/holders?round=N\u0026limit=100",
+      "p50Ms": 5.7789,
+      "p95Ms": 6.3959,
+      "p99Ms": 7.602,
+      "concurrency": 16,
+      "requestsPerSecond": 453.45757889612054,
+      "concurrentP95Ms": 51.261,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "holders, busiest ASA, latest",
+      "path": "/tokens/asa/{id}/holders?limit=100",
+      "p50Ms": 2.1356,
+      "p95Ms": 2.5139,
+      "p99Ms": 3.0504,
+      "concurrency": 16,
+      "requestsPerSecond": 1141.3902281359426,
+      "concurrentP95Ms": 20.0492,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "token info",
+      "path": "/tokens/algo/0",
+      "p50Ms": 0.4519,
+      "p95Ms": 0.5533,
+      "p99Ms": 0.6447,
+      "concurrency": 16,
+      "requestsPerSecond": 7502.314464012148,
+      "concurrentP95Ms": 3.4562,
+      "requests": 2300,
+      "errors": 0
+    }
+  ],
+  "assets": {
+    "tokensByKind": {
+      "algo": 1,
+      "asa": 11389
+    },
+    "assetsCreated": 4812,
+    "arc20Assets": 0,
+    "top": [
+      {
+        "token": "algo:0",
+        "name": "ALGO",
+        "effects": 597070,
+        "holders": 5828,
+        "optedIn": 19778
+      },
+      {
+        "token": "asa:31566704",
+        "effects": 71446,
+        "holders": 662,
+        "optedIn": 9295
+      },
+      {
+        "token": "asa:849191641",
+        "effects": 43672,
+        "holders": 2823,
+        "optedIn": 8430
+      },
+      {
+        "token": "asa:127746157",
+        "effects": 30533,
+        "holders": 0,
+        "optedIn": 1
+      },
+      {
+        "token": "asa:127745593",
+        "effects": 23362,
+        "holders": 0,
+        "optedIn": 1
+      },
+      {
+        "token": "asa:127746786",
+        "effects": 11625,
+        "holders": 0,
+        "optedIn": 1
+      },
+      {
+        "token": "asa:3737581431",
+        "effects": 4800,
+        "holders": 24,
+        "optedIn": 24
+      },
+      {
+        "token": "asa:1284444444",
+        "effects": 4434,
+        "holders": 23,
+        "optedIn": 42
+      },
+      {
+        "token": "asa:971384592",
+        "effects": 3321,
+        "holders": 32,
+        "optedIn": 56
+      },
+      {
+        "token": "asa:2726252423",
+        "effects": 2665,
+        "holders": 45,
+        "optedIn": 81
+      }
+    ]
+  }
+}
