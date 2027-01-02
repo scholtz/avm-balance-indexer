@@ -1,0 +1,286 @@
+{
+  "provider": "postgres",
+  "providerVersion": "PostgreSQL 17.12",
+  "chain": "voi",
+  "date": "2027-01-02",
+  "commit": "ee61ce3684bbce62a7b6178a35678cedb1d96630",
+  "machine": "Ubuntu 26.04.1 LTS, 4 cores, 16 GiB",
+  "rounds": 100000,
+  "firstChainRound": 25965765,
+  "lastChainRound": 26065764,
+  "download": {
+    "seconds": 2010.5427159,
+    "roundsPerSecond": 49.73781417781814,
+    "transactions": 9272
+  },
+  "indexing": {
+    "seconds": 14.974184,
+    "roundsPerSecond": 6678.16022562565,
+    "effects": 153994,
+    "effectsPerSecond": 10283.966057849964,
+    "seededAccounts": 203
+  },
+  "storage": {
+    "totalBytes": 90841088,
+    "effects": 154197,
+    "bytesPerEffect": 589.1235756856489,
+    "kilobytesPerRound": 0.88712,
+    "includesUnflushedData": false,
+    "tables": [
+      {
+        "name": "effects_by_account_token",
+        "bytes": 52879360
+      },
+      {
+        "name": "effects_by_token_bucket",
+        "bytes": 37093376
+      },
+      {
+        "name": "holdings_by_token",
+        "bytes": 229376
+      },
+      {
+        "name": "accounts_touched_by_token",
+        "bytes": 221184
+      },
+      {
+        "name": "holdings_by_account",
+        "bytes": 196608
+      },
+      {
+        "name": "token",
+        "bytes": 65536
+      },
+      {
+        "name": "chain_status",
+        "bytes": 65536
+      },
+      {
+        "name": "scan_job",
+        "bytes": 24576
+      },
+      {
+        "name": "scan_result",
+        "bytes": 16384
+      },
+      {
+        "name": "indexing_term",
+        "bytes": 16384
+      },
+      {
+        "name": "audit_stop",
+        "bytes": 16384
+      },
+      {
+        "name": "maintenance_request",
+        "bytes": 16384
+      }
+    ]
+  },
+  "api": [
+    {
+      "name": "status",
+      "path": "/v1/voi/status",
+      "p50Ms": 0.5414,
+      "p95Ms": 0.6347,
+      "p99Ms": 0.8513,
+      "concurrency": 16,
+      "requestsPerSecond": 5347.411999646001,
+      "concurrentP95Ms": 5.4649,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "account holdings",
+      "path": "/accounts/{a}/tokens",
+      "p50Ms": 1.1897,
+      "p95Ms": 1.5716,
+      "p99Ms": 2.4907,
+      "concurrency": 16,
+      "requestsPerSecond": 2763.449675025227,
+      "concurrentP95Ms": 8.6914,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "balance, latest",
+      "path": "/accounts/{a}/tokens/algo/0/balance",
+      "p50Ms": 1.7625,
+      "p95Ms": 2.4266,
+      "p99Ms": 4.0926,
+      "concurrency": 16,
+      "requestsPerSecond": 1808.3197355223888,
+      "concurrentP95Ms": 12.9403,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "balance, past round",
+      "path": "/accounts/{a}/tokens/algo/0/balance?round=N",
+      "p50Ms": 1.5231,
+      "p95Ms": 2.0644,
+      "p99Ms": 2.3558,
+      "concurrency": 16,
+      "requestsPerSecond": 1875.5749223254093,
+      "concurrentP95Ms": 12.7537,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "history, busiest account",
+      "path": "/accounts/{a}/tokens/algo/0/transactions?limit=100",
+      "p50Ms": 5.0522,
+      "p95Ms": 6.5562,
+      "p99Ms": 7.1048,
+      "concurrency": 16,
+      "requestsPerSecond": 718.6338856070676,
+      "concurrentP95Ms": 42.8205,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "history, typical account",
+      "path": "/accounts/{a}/tokens/algo/0/transactions?limit=100",
+      "p50Ms": 1.5363,
+      "p95Ms": 2.6505,
+      "p99Ms": 2.9422,
+      "concurrency": 16,
+      "requestsPerSecond": 1628.395703738479,
+      "concurrentP95Ms": 15.2933,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "holders, native, latest",
+      "path": "/tokens/algo/0/holders?limit=100",
+      "p50Ms": 1.8228,
+      "p95Ms": 2.6527,
+      "p99Ms": 2.9663,
+      "concurrency": 16,
+      "requestsPerSecond": 1296.7797910356076,
+      "concurrentP95Ms": 20.1426,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "holders, native, past round",
+      "path": "/tokens/algo/0/holders?round=N\u0026limit=100",
+      "p50Ms": 6.2658,
+      "p95Ms": 6.7494,
+      "p99Ms": 7.3112,
+      "concurrency": 16,
+      "requestsPerSecond": 362.7309081483363,
+      "concurrentP95Ms": 67.6702,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "holders, busiest ASA, latest",
+      "path": "/tokens/asa/{id}/holders?limit=100",
+      "p50Ms": 0.914,
+      "p95Ms": 1.0075,
+      "p99Ms": 1.0895,
+      "concurrency": 16,
+      "requestsPerSecond": 3860.987462987609,
+      "concurrentP95Ms": 5.8232,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "holders, busiest ARC-200, latest",
+      "path": "/tokens/arc200/{id}/holders?limit=100",
+      "p50Ms": 1.0433,
+      "p95Ms": 1.4393,
+      "p99Ms": 1.6817,
+      "concurrency": 16,
+      "requestsPerSecond": 2845.193855860772,
+      "concurrentP95Ms": 8.5763,
+      "requests": 2300,
+      "errors": 0
+    },
+    {
+      "name": "token info",
+      "path": "/tokens/algo/0",
+      "p50Ms": 0.3299,
+      "p95Ms": 0.3908,
+      "p99Ms": 0.4222,
+      "concurrency": 16,
+      "requestsPerSecond": 8348.809939759161,
+      "concurrentP95Ms": 3.4119,
+      "requests": 2300,
+      "errors": 0
+    }
+  ],
+  "assets": {
+    "tokensByKind": {
+      "algo": 1,
+      "arc200": 51,
+      "asa": 7
+    },
+    "assetsCreated": 0,
+    "arc20Assets": 0,
+    "top": [
+      {
+        "token": "algo:0",
+        "name": "VOI",
+        "effects": 148527,
+        "holders": 192,
+        "optedIn": 237
+      },
+      {
+        "token": "arc200:51438816",
+        "effects": 1319,
+        "holders": 16,
+        "optedIn": 19
+      },
+      {
+        "token": "arc200:390001",
+        "effects": 920,
+        "holders": 12,
+        "optedIn": 25
+      },
+      {
+        "token": "asa:586896",
+        "effects": 866,
+        "holders": 1,
+        "optedIn": 2
+      },
+      {
+        "token": "arc200:420069",
+        "effects": 524,
+        "holders": 16,
+        "optedIn": 19
+      },
+      {
+        "token": "arc200:410111",
+        "effects": 300,
+        "holders": 7,
+        "optedIn": 23
+      },
+      {
+        "token": "arc200:410419",
+        "effects": 146,
+        "holders": 8,
+        "optedIn": 11
+      },
+      {
+        "token": "arc200:47138068",
+        "effects": 128,
+        "holders": 9,
+        "optedIn": 13
+      },
+      {
+        "token": "arc200:300279",
+        "effects": 118,
+        "holders": 15,
+        "optedIn": 19
+      },
+      {
+        "token": "arc200:404004",
+        "effects": 118,
+        "holders": 14,
+        "optedIn": 17
+      }
+    ]
+  }
+}
